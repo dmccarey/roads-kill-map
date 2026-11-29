@@ -1,26 +1,672 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  height: 100%;
+  margin: 0;
+  background: #2a2a2a;
+  color: #fff;
+  font-family: var(--font-barlow), Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+}
+
+.rk-boot {
+  height: 100%;
+  background: #fdcc04;
+}
+
+.rk-app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fdcc04;
+}
+
+.rk-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.rk-map,
+.rk-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.rk-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.rk-canvas .mapboxgl-map {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.rk-canvas .mapboxgl-canvas-container,
+.rk-canvas .mapboxgl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rk-canvas .mapboxgl-map,
+.rk-canvas .mapboxgl-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.mapboxgl-ctrl-logo,
+.mapboxgl-ctrl-attrib {
+  display: none !important;
+}
+
+.rk-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.rk-overlay > * {
+  pointer-events: auto;
+}
+
+.rk-country-panel,
+.rk-legend,
+.rk-tour-launch {
+  position: absolute;
+  background: #111;
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+.rk-tour-launch {
+  top: 16px;
+  left: 16px;
+  height: 36px;
+  padding: 0 14px;
+  font-family: var(--font-condensed), sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rk-tour-anchor {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  width: min(360px, calc(100% - 32px));
+  height: 0;
+  pointer-events: none;
+}
+
+.rk-country-panel h2,
+.rk-legend p,
+.rk-unit,
+.rk-fine {
+  margin: 0;
+}
+
+.rk-country-panel h2 {
+  font-family: var(--font-condensed), sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rk-country-panel {
+  top: 16px;
+  right: 16px;
+  width: min(360px, calc(100% - 32px));
+  padding: 16px 18px 12px;
+  max-height: calc(100% - 180px);
+  overflow: auto;
+  border-radius: 4px;
+}
+
+.rk-hero.ant-statistic {
+  margin-top: 6px;
+}
+
+.rk-hero .ant-statistic-content,
+.rk-hero .ant-statistic-content-value {
+  font-family: var(--font-condensed), sans-serif;
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 0.85;
+  color: #fff;
+  letter-spacing: -0.03em;
+}
+
+.rk-unit {
+  margin-top: 8px;
+  color: #d5d5d5;
+  font-size: 13px;
+}
+
+.rk-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #2c2c2c;
+}
+
+.rk-substat .ant-statistic-title {
+  margin-bottom: 2px;
+  color: #bdbdbd;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rk-substat .ant-statistic-content,
+.rk-substat .ant-statistic-content-value {
+  font-family: var(--font-condensed), sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.rk-users {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin-top: 16px;
+  text-align: center;
+  color: #fff;
+}
+
+.rk-users svg {
+  display: block;
+  margin: 0 auto 4px;
+}
+
+.rk-users b {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rk-users span {
+  display: block;
+  margin-top: 2px;
+  color: #bdbdbd;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rk-fine {
+  margin-top: 10px;
+  color: #9a9a9a;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.rk-fine a {
+  color: inherit;
+}
+
+.rk-fine a:hover {
+  color: #fff;
+}
+
+.rk-trend {
+  margin: 14px 0 4px;
+  padding-top: 12px;
+  border-top: 1px solid #2c2c2c;
+}
+
+.rk-trend figcaption {
+  margin: 0 0 4px;
+  color: #bdbdbd;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rk-trend svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.rk-trend text {
+  fill: #9a9a9a;
+  font-family: var(--font-barlow), Helvetica, Arial, sans-serif;
+  font-size: 10px;
+}
+
+.rk-trend-base {
+  stroke: #3a3a3a;
+  stroke-width: 1;
+}
+
+.rk-trend-line {
+  fill: none;
+  stroke: #fdcc04;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.rk-trend-mark {
+  stroke: #f94ccf;
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+}
+
+.rk-trend-dot {
+  fill: #f94ccf;
+}
+
+.rk-legend {
+  right: 16px;
+  bottom: 16px;
+  width: min(360px, calc(100% - 32px));
+  padding: 12px 14px 6px;
+  border-radius: 4px;
+}
+
+.rk-legend > p:first-child {
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.rk-ramp {
+  height: 10px;
+  margin: 8px 0 2px;
+}
+
+.rk-ramp-labels {
+  display: flex;
+  justify-content: space-between;
+  color: #c8c8c8;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.rk-legend .rk-nodata {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  color: #c8c8c8;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.rk-nodata-mark {
+  width: 14px;
+  height: 10px;
+  flex: none;
+  background-image: repeating-linear-gradient(
+    135deg,
+    #fff 0 1px,
+    transparent 1px 4px
+  );
+}
+
+.rk-legend .ant-slider {
+  margin: 8px 6px 4px;
+}
+
+.rk-legend .ant-slider-rail {
+  background: #4a4a4a;
+}
+
+.rk-legend .ant-slider-track {
+  background: transparent;
+}
+
+.rk-footer {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  background: #111;
+  color: #fff;
+  flex: none;
+}
+
+.rk-footer h1 {
+  margin: 0;
+  font-family: var(--font-condensed), sans-serif;
+  font-size: 42px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.rk-brand {
+  display: contents;
+}
+
+.rk-pc-logo-link {
+  display: block;
+  line-height: 0;
+  min-width: 0;
+}
+
+.rk-pc-logo {
+  display: block;
+  height: 36px;
+  width: 260px;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: right center;
+}
+
+.rk-footer-rule {
+  display: none;
+}
+
+.rk-story-sheet {
+  display: none;
+}
+
+.ant-tour {
+  width: min(360px, calc(100vw - 32px)) !important;
+  bottom: calc(72px + 3px + 16px) !important;
+}
+
+.ant-tour .ant-tour-section {
+  background: #111;
+  color: #fff;
+  border-radius: 4px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+
+.rk-story-progress {
+  height: 3px;
+  background: #2a2a2a;
+}
+
+.rk-story-progress > span {
+  display: block;
+  height: 100%;
+  background: #f94ccf;
+}
+
+.ant-tour .ant-tour-title {
+  font-family: var(--font-condensed), sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.ant-tour .ant-tour-description {
+  color: #f3f3f3;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.ant-tour .ant-tour-description p {
+  margin: 0 0 10px;
+}
+
+.ant-tour .ant-tour-description p:last-child {
+  margin-bottom: 0;
+}
+
+.ant-tour .ant-tour-close {
+  color: #d0d0d0;
+}
+
+.ant-tour .ant-tour-indicators {
+  display: none;
+}
+
+.ant-tour .ant-tour-footer {
+  display: block;
+}
+
+.ant-tour .ant-tour-actions {
+  width: 100%;
+  margin-inline-start: 0;
+}
+
+.rk-story-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.rk-story-step {
+  border: 0;
+  background: transparent;
+  color: #fdcc04;
+  font-family: var(--font-barlow), Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.rk-story-step:hover,
+.rk-story-step:focus-visible {
+  color: #ffe36a;
+}
+
+.rk-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.rk-dots button {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: #6d6d6d;
+  cursor: pointer;
+}
+
+.rk-dots button.is-active {
+  background: #fdcc04;
+}
+
+.rk-map-error {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  margin: 0;
+  max-width: 320px;
+  color: #1a1a1a;
+  font-size: 14px;
+}
+
+@media (max-width: 800px) {
+  .ant-tour {
+    display: none !important;
+  }
+
+  .rk-overlay {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .rk-country-panel {
+    display: none;
+  }
+
+  .rk-legend {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    align-self: flex-end;
+    width: min(268px, calc(100% - 20px));
+    max-width: calc(100% - 20px);
+    min-width: 0;
+    margin: 0 10px 8px 0;
+    padding: 8px 10px 7px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 8px;
+  }
+
+  .rk-legend > p:first-child,
+  .rk-ramp {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .rk-legend > p:first-child {
+    font-size: 10px;
+  }
+
+  .rk-ramp {
+    height: 8px;
+    margin: 5px 0 2px;
+  }
+
+  .rk-ramp-labels {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+
+  .rk-legend .rk-nodata {
+    flex: 0 0 auto;
+    margin-top: 0;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  .rk-nodata-mark {
+    width: 12px;
+    height: 8px;
+  }
+
+  .rk-legend .ant-slider,
+  .rk-legend > .rk-fine {
+    display: none;
+  }
+
+  .rk-app > .rk-story-progress {
+    display: none;
+  }
+
+  .rk-story-sheet {
+    display: block;
+    width: 100%;
+    background: #111;
+    color: #fff;
+    padding: 0 0 8px;
+    border-radius: 4px 4px 0 0;
+  }
+
+  .rk-story-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px 0;
+  }
+
+  .rk-story-head h2 {
+    margin: 0;
+    font-family: var(--font-barlow), Helvetica, Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.2;
+  }
+
+  .rk-story-close {
+    border: 0;
+    background: transparent;
+    color: #d0d0d0;
+    font-size: 22px;
+    line-height: 1;
+    padding: 0 2px;
+    cursor: pointer;
+  }
+
+  .rk-story-body {
+    margin-top: 8px;
+    max-height: 96px;
+    overflow: auto;
+    padding: 0 14px;
+    color: #f3f3f3;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .rk-story-body p {
+    margin: 0 0 8px;
+  }
+
+  .rk-story-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .rk-story-sheet .rk-story-nav {
+    padding: 0 14px;
+  }
+
+  .rk-footer {
+    height: 48px;
+    padding: 0 16px;
+  }
+
+  .rk-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .rk-footer h1 {
+    flex: none;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .rk-pc-logo-link {
+    margin-left: auto;
+  }
+
+  .rk-pc-logo {
+    height: 18px;
+    width: 130px;
+    max-width: 46vw;
+    object-position: right center;
+  }
 }
