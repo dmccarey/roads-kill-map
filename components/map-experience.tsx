@@ -63,7 +63,7 @@ export default function MapExperience() {
             <p>{item.more}</p>
           </>
         ),
-        target: () => introAnchorRef.current,
+        target: () => introAnchorRef.current ?? document.body,
         placement: "topLeft",
         arrow: false,
         mask: false,

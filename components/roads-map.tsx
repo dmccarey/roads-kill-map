@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { GeoJSONSource, Map } from "mapbox-gl";
+import type { FilterSpecification, GeoJSONSource, Map } from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 import type { CountryCollection, CountryFeature } from "@/lib/geo";
 import { roadData } from "@/lib/road-data";
@@ -50,7 +50,7 @@ function collectionForYear(geo: CountryCollection, year: number): CountryCollect
   };
 }
 
-function roadClassFilter(): unknown[] {
+function roadClassFilter(): FilterSpecification {
   const classes = (names: string[]) => ["match", ["get", "class"], names, true, false];
   return [
     "step",
@@ -82,7 +82,7 @@ function roadClassFilter(): unknown[] {
       "secondary_link",
       "tertiary_link",
     ]),
-  ];
+  ] as FilterSpecification;
 }
 
 function viewPadding() {
