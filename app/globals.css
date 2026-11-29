@@ -570,7 +570,14 @@ a {
     height: 8px;
   }
 
-  .rk-legend .ant-slider,
+  .rk-legend .ant-slider {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    margin: 8px 0 2px;
+    padding: 0 4px;
+  }
+
   .rk-legend > .rk-fine {
     display: none;
   }
